@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: Full-stack developer who sweats the details.
+subtitle: Full-stack developer who sweats the details
 
 profile:
   align: right
