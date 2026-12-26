@@ -12,7 +12,7 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    img: z.string(),
+    img: z.string().transform((path) => path.replace(/^\//, "")),
     redirect: z.string().url(),
     importance: z.number().default(99),
   }),
