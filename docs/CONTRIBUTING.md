@@ -39,7 +39,7 @@ You can publish and own your own plugin, then propose it for featuring in `al-fo
 1. Open a **Plugin Feature Proposal** issue in this repo.
 2. Share plugin metadata (repo URL, gem name, plugin id, compatibility, owner, demo path).
 3. Open a PR to this starter updating:
-   - [`_data/featured_plugins.yml`](../_data/featured_plugins.yml)
+   - `_data/featured_plugins.yml`
    - optional demo content page/post under `_pages/` or `_posts/`
 4. If requesting **bundled** status (not only featured listing), include starter wiring updates in:
    - [Gemfile](../Gemfile)
