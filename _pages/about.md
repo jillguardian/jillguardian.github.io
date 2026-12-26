@@ -23,7 +23,7 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-I'm a full-stack developer with a decade of experience building enterprise web apps with Java, Spring, TypeScript and React. I care deeply about user experience and the quality of code running the apps.
+I'm a full-stack developer with a decade of experience building enterprise web apps with Java, Spring, TypeScript and React. Good software, to me, is pleasant to use and easy to work on. I care about both: the experience of the people using an app, and the quality of the code behind it.
 
 These days I work with AI coding agents. I spend my time where judgment matters most: architecture, review, and improving the workflows that keep the agents reliable.
 
