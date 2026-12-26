@@ -30,6 +30,7 @@ These days I work with AI coding agents. I spend my time where judgment matters 
 I work remotely from the Philippines (UTC+8). Away from the keyboard, you'll usually find me with my two cats, playing a cozy game or out for a walk. I'm a work-in-progress cook who enjoys learning new recipes.
 
 <style>
-  /* The theme centers the social icons; this page wants them left-aligned. */
+  /* The theme centers the social icons at 4rem; this page wants them left-aligned and smaller. */
   .social { text-align: left; }
+  .social .contact-icons { font-size: 2.5rem; }
 </style>
