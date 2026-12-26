@@ -3,3 +3,4 @@
 # for more information, please refer to the documentation of jekyll-socials plugin: https://github.com/george-gca/jekyll-socials
 github_username: jillguardian # your GitHub user name
 linkedin_username: angelaguardian # your LinkedIn user name
+cv_pdf: /assets/pdf/angela-guardian-resume.pdf # short version of the CV
