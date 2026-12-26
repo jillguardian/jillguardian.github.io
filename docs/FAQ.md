@@ -274,7 +274,7 @@ Use the **Plugin Feature Proposal** issue template in this repo and include:
 4. owner/maintainer contact
 5. demo page/post path
 
-If maintainers decide to list it, update [`_data/featured_plugins.yml`](../_data/featured_plugins.yml) through a PR.
+If maintainers decide to list it, update `_data/featured_plugins.yml` through a PR.
 If maintainers decide to bundle it by default, that is a separate decision and requires wiring updates in [Gemfile](../Gemfile) and [\_config.yml](../_config.yml).
 
 ## Why does plugin integration use `Gemfile` + `_config.yml` instead of a gemspec?
