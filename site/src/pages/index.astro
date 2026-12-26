@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { getCv, getSocialLinks } from "../lib/data";
+
+const [about] = await getCollection("about");
+const { Content } = await render(about);
+const { name } = getCv();
+const links = getSocialLinks();
+---
+
+<Base description={about.data.subtitle}>
+  <h1>{name}</h1>
+  <p class="subtitle">{about.data.subtitle}</p>
+  <div class="about">
+    <div>
+      <Content />
+      <ul class="links">
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <img
+      src="/assets/img/angela-guardian-portrait.jpg"
+      alt="Portrait of Angela Guardian"
+      width="800"
+      height="800"
+    />
+  </div>
+</Base>

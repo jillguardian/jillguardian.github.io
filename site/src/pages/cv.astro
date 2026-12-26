@@ -1,0 +1,77 @@
+---
+import Base from "../layouts/Base.astro";
+import { cvPdfPath, formatRange, getCv } from "../lib/data";
+
+const cv = getCv();
+const { Experience, Education, Skills } = cv.sections;
+---
+
+<Base
+  title="CV"
+  description="My full work history, education and skills. A shorter version is available as a PDF."
+>
+  <h1>CV</h1>
+  <p class="muted">
+    My full work history, education and skills. A shorter version is available
+    as a <a href={cvPdfPath()}>PDF</a>.
+  </p>
+
+  <section>
+    <h2>Summary</h2>
+    <p>{cv.summary}</p>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    {
+      Experience.map((role) => (
+        <article class="cv-role">
+          <h3>{role.position}</h3>
+          <p class="meta">
+            {role.company} · {role.location} ·{" "}
+            {formatRange(role.start_date, role.end_date)}
+          </p>
+          {role.summary && <p>{role.summary}</p>}
+          {role.highlights && (
+            <ul>
+              {role.highlights.map((highlight) => (
+                <li>{highlight}</li>
+              ))}
+            </ul>
+          )}
+        </article>
+      ))
+    }
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    {
+      Education.map((school) => (
+        <article class="cv-role">
+          <h3>
+            {school.studyType} in {school.area}
+          </h3>
+          <p class="meta">
+            {school.institution} · {school.location} ·{" "}
+            {formatRange(school.start_date, school.end_date)}
+          </p>
+        </article>
+      ))
+    }
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <dl class="skills">
+      {
+        Skills.map((group) => (
+          <>
+            <dt>{group.name}</dt>
+            <dd>{group.keywords}</dd>
+          </>
+        ))
+      }
+    </dl>
+  </section>
+</Base>

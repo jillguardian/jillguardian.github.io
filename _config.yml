@@ -231,6 +231,7 @@ exclude:
   - readme_preview/
   - gems/
   - migrations/
+  - site/
   - vendor
 keep_files:
   - CNAME
