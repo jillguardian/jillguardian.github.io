@@ -8,9 +8,6 @@ profile:
   align: right
   image: prof_pic.jpg
   image_circular: false # crops the image to make it circular
-  more_info: >
-    <p>Working remotely</p>
-    <p>Based in the Philippines (UTC+8)</p>
 
 selected_papers: false # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
@@ -30,7 +27,7 @@ I'm a full-stack developer with a decade of experience building enterprise web a
 
 These days I work with AI coding agents. I spend my time where judgment matters most: architecture, review, and improving the workflows that keep the agents reliable.
 
-Away from the keyboard, you'll usually find me with my two cats, playing a cozy game or out for a walk. I'm a work-in-progress cook who enjoys learning new recipes.
+I work remotely from the Philippines (UTC+8). Away from the keyboard, you'll usually find me with my two cats, playing a cozy game or out for a walk. I'm a work-in-progress cook who enjoys learning new recipes.
 
 <style>
   /* The theme centers the social icons at 4rem; this page wants them left-aligned and smaller. */
