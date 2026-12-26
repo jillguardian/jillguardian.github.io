@@ -1,0 +1,71 @@
+---
+import Base from "../layouts/Base.astro";
+import { getRepositories } from "../lib/data";
+
+interface RepoInfo {
+  name: string;
+  url: string;
+  description: string | null;
+  language: string | null;
+}
+
+async function fetchRepo(fullName: string): Promise<RepoInfo> {
+  const fallback = {
+    name: fullName.split("/")[1],
+    url: `https://github.com/${fullName}`,
+    description: null,
+    language: null,
+  };
+  try {
+    const response = await fetch(`https://api.github.com/repos/${fullName}`, {
+      headers: { Accept: "application/vnd.github+json" },
+    });
+    if (!response.ok) return fallback;
+    const repo = await response.json();
+    return {
+      name: repo.name,
+      url: repo.html_url,
+      description: repo.description,
+      language: repo.language,
+    };
+  } catch {
+    return fallback;
+  }
+}
+
+const { github_users, github_repos } = getRepositories();
+const repos = await Promise.all(github_repos.map(fetchRepo));
+---
+
+<Base title="Repositories" description="My GitHub profile and repositories.">
+  <h1>Repositories</h1>
+  <p class="muted">My GitHub profile and repositories.</p>
+
+  <h2>GitHub profile</h2>
+  <ul class="links">
+    {
+      github_users.map((user) => (
+        <li>
+          <a href={`https://github.com/${user}`}>github.com/{user}</a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2>Repositories</h2>
+  <ul class="cards">
+    {
+      repos.map((repo) => (
+        <li>
+          <a class="card" href={repo.url}>
+            <div class="card-body">
+              <h3>{repo.name}</h3>
+              <p>{repo.description ?? "No description provided"}</p>
+              {repo.language && <p class="muted">{repo.language}</p>}
+            </div>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
