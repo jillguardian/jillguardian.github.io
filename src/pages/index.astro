@@ -3,19 +3,31 @@ import { getCollection, render } from "astro:content";
 import Clock from "../components/Clock.astro";
 import Icon from "../components/Icon.astro";
 import Base from "../layouts/Base.astro";
-import { getCv, getSocialLinks } from "../lib/data";
+import { getCv, getSocialLinks, portraitPath } from "../lib/data";
+import { buildPerson } from "../lib/seo";
 
 const [about] = await getCollection("about");
 const { Content } = await render(about);
-const { name } = getCv();
+const { name, label } = getCv();
 const links = getSocialLinks();
+const person = buildPerson({
+  site: Astro.site!,
+  name,
+  jobTitle: label,
+  imagePath: portraitPath,
+  profiles: links
+    .filter((link) => link.icon !== "file")
+    .map((link) => link.href),
+});
+const personJson = JSON.stringify(person).replaceAll("<", "\\u003c");
 ---
 
 <Base description={about.data.subtitle}>
+  <script slot="head" type="application/ld+json" set:html={personJson} />
   <section class="hero">
     <img
       class="hero-photo"
-      src="/assets/img/angela-guardian-portrait.jpg"
+      src={portraitPath}
       alt="Portrait of Angela Guardian"
       width="96"
       height="96"

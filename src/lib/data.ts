@@ -91,6 +91,8 @@ export function getSocialLinks(): SocialLink[] {
 
 export const cvPdfPath = () => load<Socials>("socials.yml").cv_pdf;
 
+export const portraitPath = "/assets/img/angela-guardian-portrait.jpg";
+
 const months = [
   "Jan",
   "Feb",
