@@ -132,6 +132,7 @@ const path = Astro.url.pathname;
           </svg>
           <span class="visually-hidden theme-label">Theme: Auto</span>
         </button>
+        <span class="visually-hidden theme-status" role="status"></span>
       </div>
     </header>
     <main id="main">
@@ -177,13 +178,12 @@ const path = Astro.url.pathname;
         document.querySelector<HTMLButtonElement>(".theme-toggle");
       const themeLabel = document.querySelector<HTMLElement>(".theme-label");
 
+      const themeStatus = document.querySelector<HTMLElement>(".theme-status");
+
       function showTheme(mode: ThemeMode) {
         if (mode === "auto") delete root.dataset.theme;
         else root.dataset.theme = mode;
-        if (themeButton) {
-          themeButton.dataset.mode = mode;
-          themeButton.title = `Theme: ${mode}`;
-        }
+        if (themeButton) themeButton.dataset.mode = mode;
         if (themeLabel) {
           themeLabel.textContent = `Theme: ${mode[0].toUpperCase()}${mode.slice(1)}`;
         }
@@ -211,6 +211,9 @@ const path = Astro.url.pathname;
         const next = themeModes[(themeModes.indexOf(current) + 1) % themeModes.length];
         showTheme(next);
         saveTheme(next);
+        if (themeStatus && themeLabel) {
+          themeStatus.textContent = themeLabel.textContent;
+        }
       });
     </script>
   </body>

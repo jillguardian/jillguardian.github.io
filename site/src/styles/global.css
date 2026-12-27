@@ -549,11 +549,11 @@ img {
 
   .js .nav-toggle {
     display: inline-flex;
-    order: 2;
+    order: 1;
   }
 
   .js .theme-toggle {
-    order: 1;
+    order: 2;
     min-width: 2.75rem;
     min-height: 2.75rem;
   }
