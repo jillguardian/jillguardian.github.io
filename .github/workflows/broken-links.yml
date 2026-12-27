@@ -38,4 +38,4 @@ jobs:
         uses: lycheeverse/lychee-action@v2.9.0
         with:
           fail: true
-          args: --user-agent 'curl/7.54' --max-retries 3 --retry-wait-time 2 --verbose --no-progress './**/*.md'
+          args: --user-agent 'curl/7.54' --max-retries 3 --retry-wait-time 2 --verbose --no-progress README.md AGENTS.md CLAUDE.md docs src/content
