@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 import { chromium } from "playwright-core";
 
 const baseUrl = process.env.BASE_URL ?? "http://127.0.0.1:4321";
-const pages = ["/", "/cv/", "/projects/", "/repositories/", "/404.html"];
+const pages = ["/", "/experience/", "/projects/", "/activity/", "/404.html"];
 const schemes = ["light", "dark"];
 const viewports = [
   { name: "desktop", width: 1100, height: 800 },
