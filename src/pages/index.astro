@@ -8,12 +8,12 @@ import { buildPerson } from "../lib/seo";
 
 const [about] = await getCollection("about");
 const { Content } = await render(about);
-const { name } = getCv();
+const { name, label } = getCv();
 const links = getSocialLinks();
 const person = buildPerson({
   site: Astro.site!,
   name,
-  jobTitle: "Full-stack developer",
+  jobTitle: label,
   imagePath: "/assets/img/angela-guardian-portrait.jpg",
   profiles: links
     .filter((link) => link.icon !== "file")
