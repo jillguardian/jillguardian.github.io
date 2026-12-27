@@ -78,7 +78,7 @@ cv:
           - Use ByteBuddy to enforce method access restrictions
           - Coordinate with teams to refine existing workflows, which improved transparency in tasks
           - Increase test coverage; wrote thousands of unit and integration tests
-          - Supervise product documentation across multiple teams: releases, workflows, peer reviews
+          - "Supervise product documentation across multiple teams: releases, workflows, peer reviews"
           - Voice over product tutorial and promotional videos
 
       - company: TORO Cloud
