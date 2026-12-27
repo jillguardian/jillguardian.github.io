@@ -9,7 +9,6 @@ const projects = (await getCollection("projects")).sort(
 
 <Base title="Projects" description="Things I've built.">
   <h1>Projects</h1>
-  <p class="muted">Things I've built.</p>
   <ul class="cards">
     {
       projects.map(({ data }) => (

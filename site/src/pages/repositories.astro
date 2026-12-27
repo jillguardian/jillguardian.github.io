@@ -1,73 +1,68 @@
 ---
+import Icon from "../components/Icon.astro";
 import Base from "../layouts/Base.astro";
 import { getRepositories } from "../lib/data";
-
-interface RepoInfo {
-  name: string;
-  url: string;
-  description: string | null;
-  language: string | null;
-}
-
-async function fetchRepo(fullName: string): Promise<RepoInfo> {
-  const fallback = {
-    name: fullName.split("/")[1],
-    url: `https://github.com/${fullName}`,
-    description: null,
-    language: null,
-  };
-  try {
-    const token = process.env.GITHUB_TOKEN;
-    const response = await fetch(`https://api.github.com/repos/${fullName}`, {
-      headers: {
-        Accept: "application/vnd.github+json",
-        ...(token && { Authorization: `Bearer ${token}` }),
-      },
-    });
-    if (!response.ok) return fallback;
-    const repo = await response.json();
-    return {
-      name: repo.name,
-      url: repo.html_url,
-      description: repo.description,
-      language: repo.language,
-    };
-  } catch {
-    return fallback;
-  }
-}
+import { fetchProfile, fetchRepo } from "../lib/github";
 
 const { github_users, github_repos } = getRepositories();
-const repos = await Promise.all(github_repos.map(fetchRepo));
+const profiles = await Promise.all(github_users.map(fetchProfile));
+const repos = (await Promise.all(github_repos.map(fetchRepo))).sort(
+  (a, b) => (b.pushedAt ?? "").localeCompare(a.pushedAt ?? ""),
+);
+
+const formatMonth = (iso: string) =>
+  new Date(iso).toLocaleDateString("en", { month: "short", year: "numeric" });
+
+const count = (value: number, singular: string, plural = `${singular}s`) =>
+  `${value.toLocaleString("en")} ${value === 1 ? singular : plural}`;
+
+const profileSummary = (profile: (typeof profiles)[number]) =>
+  [
+    profile.commitsLastYear !== null &&
+      `${count(profile.commitsLastYear, "commit")} in the last year`,
+    profile.publicRepos !== null &&
+      count(profile.publicRepos, "public repository", "public repositories"),
+    profile.totalStars !== null &&
+      `${count(profile.totalStars, "star")} earned`,
+    profile.followers !== null && count(profile.followers, "follower"),
+  ].filter(Boolean);
 ---
 
-<Base title="Repositories" description="My GitHub profile and repositories.">
-  <h1>Repositories</h1>
-  <p class="muted">My GitHub profile and repositories.</p>
+<Base
+  title="Activity"
+  description="What I've been working on, from GitHub."
+>
+  <h1>Activity</h1>
+  {
+    profiles.map((profile) => (
+      <>
+        <p class="muted">What I've been working on, from GitHub.</p>
+        <p class="profile-link">
+          <a href={profile.url}>
+            <Icon name="github" />
+            github.com/{profile.login}
+          </a>
+        </p>
+        <p class="activity-stats">{profileSummary(profile).join(" · ")}</p>
+      </>
+    ))
+  }
 
-  <h2>GitHub profile</h2>
-  <ul class="links">
-    {
-      github_users.map((user) => (
-        <li>
-          <a href={`https://github.com/${user}`}>github.com/{user}</a>
-        </li>
-      ))
-    }
-  </ul>
-
-  <h2>Repositories</h2>
-  <ul class="cards">
+  <h2>Recently updated</h2>
+  <ul class="repo-list">
     {
       repos.map((repo) => (
         <li>
-          <a class="card" href={repo.url}>
-            <div class="card-body">
-              <h3>{repo.name}</h3>
-              <p>{repo.description ?? "No description provided"}</p>
-              {repo.language && <p class="muted">{repo.language}</p>}
-            </div>
-          </a>
+          <h3>
+            <a href={repo.url}>{repo.name}</a>
+          </h3>
+          {repo.description && <p>{repo.description}</p>}
+          <p class="repo-meta muted">
+            {repo.pushedAt && <span>Updated {formatMonth(repo.pushedAt)}</span>}
+            {repo.language && <span>{repo.language}</span>}
+            {repo.stars !== null && <span>★ {repo.stars}</span>}
+            {repo.forks !== null && <span>⑂ {repo.forks}</span>}
+          </p>
         </li>
       ))
     }
