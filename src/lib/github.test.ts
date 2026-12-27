@@ -9,6 +9,16 @@ let repoNumber = 0;
 // fetchRepo caches by name, so each test uses its own repo to stay independent.
 const newRepoName = () => `someone/repo-${repoNumber++}`;
 
+const emptyRepo = (fullName: string) => ({
+  name: fullName.split("/")[1],
+  url: `https://github.com/${fullName}`,
+  description: null,
+  language: null,
+  stars: null,
+  forks: null,
+  pushedAt: null,
+});
+
 function respondWith(status: number, body: unknown = {}) {
   globalThis.fetch = async () => new Response(JSON.stringify(body), { status });
 }
@@ -41,23 +51,15 @@ describe("when GitHub data is missing", () => {
   it("falls back to empty values outside CI", async () => {
     respondWith(403);
     const name = newRepoName();
-    assert.deepEqual(await fetchRepo(name), {
-      name: name.split("/")[1],
-      url: `https://github.com/${name}`,
-      description: null,
-      language: null,
-      stars: null,
-      forks: null,
-      pushedAt: null,
-    });
+    assert.deepEqual(await fetchRepo(name), emptyRepo(name));
   });
 
   it("falls back to empty values outside CI when the request fails", async () => {
     globalThis.fetch = async () => {
       throw new Error("network down");
     };
-    const repo = await fetchRepo(newRepoName());
-    assert.equal(repo.stars, null);
+    const name = newRepoName();
+    assert.deepEqual(await fetchRepo(name), emptyRepo(name));
   });
 });
 
