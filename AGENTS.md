@@ -8,6 +8,7 @@ Resume site built with Astro 7 and TypeScript, deployed to GitHub Pages. Read [d
 npm ci
 npm run dev           # dev server on http://localhost:4321
 npm run build         # build into dist/
+npm test              # unit tests (Node's built-in runner) for src/lib
 npm run lint:format   # Prettier check; `npm run format` fixes
 npm run test:a11y     # axe on every page; serve the built site first
 ```
@@ -16,7 +17,7 @@ npm run test:a11y     # axe on every page; serve the built site first
 
 - Pages and layout: `src/pages`, `src/layouts`, `src/components`, `src/styles/global.css` (plain CSS, one file).
 - Content: `src/content` (About text, projects) and `src/data` (CV, socials, repositories).
-- Loading data and GitHub numbers: `src/lib/data.ts`, `src/lib/github.ts`.
+- Loading data and GitHub numbers: `src/lib/data.ts`, `src/lib/github.ts`. The clock maths is in `src/lib/clock.ts`. Tests sit next to the code as `*.test.ts`.
 - Static files: `public/` (portrait, project image, PDF resume).
 - CI: `.github/workflows`.
 

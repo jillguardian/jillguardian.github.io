@@ -29,6 +29,15 @@ GitHub Pages publishes from GitHub Actions (Settings, Pages, Source). The `deplo
 
 Dependabot opens weekly PRs for npm packages and for GitHub Actions. `npm audit` reports a few build-time issues that come through Astro's SVG tooling. They do not reach the published site. Do not run `npm audit fix --force`, because that changes Astro itself.
 
+## Tests
+
+`npm test` runs the unit tests in `src/lib/*.test.ts` with Node's built-in test runner, so there is no test dependency. CI runs them in the `Tests` workflow.
+
+- **Clock** (`clock.test.ts`): the time-difference maths, including half-hour zones, daylight saving, a day boundary and "1 hour" against "hours".
+- **GitHub data** (`github.test.ts`): a build fails in CI when GitHub's data is missing, and falls back to empty values locally. If this regresses, an empty Activity page could be published.
+
+Put new logic in `src/lib` and test it there. Logic inside an `.astro` file cannot be imported by tests.
+
 ## Accessibility
 
 Run `npm run test:a11y` after a change to the UI, with the built site served (`npm run build && npm run preview`, then in another terminal `npm run test:a11y`). It checks every page in light and dark at three widths and fails on any violation or horizontal scroll.
