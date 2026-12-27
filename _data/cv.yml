@@ -1,5 +1,5 @@
 cv:
-  name: Angela V. Guardian
+  name: Angela Guardian
   label: Full-stack developer
   location: Philippines
   image: ""
@@ -39,7 +39,7 @@ cv:
 
       - company: TwistResources, Inc.
         position: Full-Stack Software Developer
-        location: Clark, Pampanga
+        location: Clark Freeport Zone, Pampanga
         start_date: 2020-10
         end_date: 2021-11
         summary: "Built an enterprise-grade white-label property report-generating application for CoreLogic. Tech stack: Java, Spring, JavaScript, React."
@@ -60,7 +60,7 @@ cv:
 
       - company: TORO Cloud
         position: Backend Software Developer
-        location: Clark, Pampanga
+        location: Clark Freeport Zone, Pampanga
         start_date: 2016-05
         end_date: 2020-10
         summary: "Built and maintained the backend services of the company's core product, Martini, a low-code platform for application integration and development. Tech stack: Java, Spring, JSP."
@@ -83,7 +83,7 @@ cv:
 
       - company: TORO Cloud
         position: Intern
-        location: Clark, Pampanga
+        location: Clark Freeport Zone, Pampanga
         start_date: 2015-11
         end_date: 2016-03
         summary: "Created plugins for the company's core product in Groovy. Formally called connectors and adapters, these plugins were published so clients can make simplified calls to third party web services. Tech stack: Groovy, Java."
@@ -96,11 +96,12 @@ cv:
 
     Education:
       - institution: Holy Angel University
-        location: Angeles, Pampanga
+        location: Angeles City, Pampanga
         area: Computer Science
         studyType: Bachelor of Science
-        start_date: 2016
+        start_date: 2012
         end_date: 2016
+        honors: Magna Cum Laude
 
     Skills:
       - name: Programming languages
