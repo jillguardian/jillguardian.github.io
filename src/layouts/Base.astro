@@ -1,14 +1,19 @@
 ---
 import "../styles/global.css";
 import { getCv } from "../lib/data";
+import { buildSeo } from "../lib/seo";
 
 interface Props {
   title?: string;
   description?: string;
+  indexable?: boolean;
 }
 
-const { title, description = "Full-stack developer who sweats the details" } =
-  Astro.props;
+const {
+  title,
+  description = "Full-stack developer who sweats the details",
+  indexable = true,
+} = Astro.props;
 const { name } = getCv();
 const sourceUrl = "https://github.com/jillguardian/jillguardian.github.io";
 const pageTitle = title ? `${title} · ${name}` : name;
@@ -19,6 +24,18 @@ const pages = [
   { label: "Activity", href: "/activity/" },
 ];
 const path = Astro.url.pathname;
+const seo = buildSeo({
+  site: Astro.site!,
+  pathname: path,
+  siteName: name,
+  title: pageTitle,
+  description,
+  image: {
+    path: "/assets/img/angela-guardian-portrait.jpg",
+    alt: `Portrait of ${name}`,
+  },
+  indexable,
+});
 ---
 
 <html lang="en">
@@ -27,6 +44,15 @@ const path = Astro.url.pathname;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{pageTitle}</title>
+    {seo.canonicalUrl && <link rel="canonical" href={seo.canonicalUrl} />}
+    {seo.noindex && <meta name="robots" content="noindex" />}
+    {Object.entries(seo.openGraph).map(([property, content]) => (
+      <meta property={property} content={content} />
+    ))}
+    {Object.entries(seo.twitter).map(([key, content]) => (
+      <meta name={key} content={content} />
+    ))}
+    <slot name="head" />
     <script is:inline>
       document.documentElement.classList.add("js");
       try {
