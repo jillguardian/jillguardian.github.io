@@ -29,6 +29,15 @@ GitHub Pages publishes from GitHub Actions (Settings, Pages, Source). The `deplo
 
 Dependabot opens weekly PRs for npm packages and for GitHub Actions. `npm audit` reports a few build-time issues that come through Astro's SVG tooling. They do not reach the published site. Do not run `npm audit fix --force`, because that changes Astro itself.
 
+## Link previews and search
+
+Every page gets a canonical link, Open Graph and Twitter tags, built in `src/lib/seo.ts` and rendered by `Base.astro`. The title and description come from each page's `Base` props, so give every new page its own.
+
+- The preview image is the portrait. It is square, so the Twitter card type is `summary`.
+- The 404 page passes `indexable={false}`: it gets `noindex` and no canonical link.
+- The About page adds a `Person` entry (name, job title, photo, GitHub and LinkedIn). It reads the profile names from `src/data/socials.yml`. Never add an email or phone number to it.
+- To see a preview, share a page address in a chat app, or use the card validators of the social networks. Platforms cache previews for days.
+
 ## Tests
 
 `npm test` runs the unit tests in `src/lib/*.test.ts` with Node's built-in test runner, so there is no test dependency. CI runs them in the `Tests` workflow.
