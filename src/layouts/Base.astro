@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import { getCv } from "../lib/data";
+import { getCv, portraitPath } from "../lib/data";
 import { buildSeo } from "../lib/seo";
 
 interface Props {
@@ -31,7 +31,7 @@ const seo = buildSeo({
   title: pageTitle,
   description,
   image: {
-    path: "/assets/img/angela-guardian-portrait.jpg",
+    path: portraitPath,
     alt: `Portrait of ${name}`,
   },
   indexable,
