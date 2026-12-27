@@ -1,0 +1,61 @@
+---
+import { getCollection, render } from "astro:content";
+import Clock from "../components/Clock.astro";
+import Icon from "../components/Icon.astro";
+import Base from "../layouts/Base.astro";
+import { getCv, getSocialLinks } from "../lib/data";
+
+const [about] = await getCollection("about");
+const { Content } = await render(about);
+const { name } = getCv();
+const links = getSocialLinks();
+---
+
+<Base description={about.data.subtitle}>
+  <section class="hero">
+    <img
+      class="hero-photo"
+      src="/assets/img/angela-guardian-portrait.jpg"
+      alt="Portrait of Angela Guardian"
+      width="96"
+      height="96"
+    />
+    <div class="hero-text">
+      <p class="greeting">
+        Hey there! <span aria-hidden="true">👋</span>
+      </p>
+      <h1>
+        I’m <span class="accent">{name}</span>
+      </h1>
+      <p class="subtitle">{about.data.subtitle}</p>
+    </div>
+  </section>
+
+  <div class="bio">
+    <Content />
+  </div>
+
+  <section aria-labelledby="location-heading">
+    <h2 id="location-heading" class="section-title">
+      Location
+    </h2>
+    <p class="location">I'm based in the Philippines.</p>
+    <Clock timeZone="Asia/Manila" fallback="Time zone: UTC+8" />
+  </section>
+
+  <section aria-labelledby="connect-heading">
+    <h2 id="connect-heading" class="section-title">
+      Get in Touch
+    </h2>
+    <ul class="connect">
+      {links.map((link) => (
+        <li>
+          <a href={link.href} aria-label={link.ariaLabel}>
+            <Icon name={link.icon} />
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
