@@ -1,0 +1,87 @@
+---
+import Icon from "../components/Icon.astro";
+import SectionLinks from "../components/SectionLinks.astro";
+import Base from "../layouts/Base.astro";
+import { cvPdfPath, formatRange, getCv } from "../lib/data";
+
+const cv = getCv();
+const { Experience, Education, Skills } = cv.sections;
+const sections = {
+  summary: { id: "summary", label: "Summary" },
+  work: { id: "work-history", label: "Work History" },
+  education: { id: "education", label: "Education" },
+  skills: { id: "skills", label: "Skills" },
+};
+---
+
+<Base
+  title="Experience"
+  description="My full work history, education, and skills. Download my resume to get the compacted version."
+>
+  <h1>Experience</h1>
+  <p class="muted intro">My full work history, education, and skills.</p>
+  <p class="muted intro">
+    <a class="icon-link" href={cvPdfPath()}>
+      <Icon name="file" />
+      Download my resume
+    </a>{" "}
+    to get the compacted version.
+  </p>
+  <SectionLinks sections={Object.values(sections)} />
+
+  <section class="cv-section">
+    <h2 id={sections.summary.id}>{sections.summary.label}</h2>
+    <p>{cv.summary}</p>
+  </section>
+
+  <section class="cv-section cv-timeline">
+    <h2 id={sections.work.id}>{sections.work.label}</h2>
+    {Experience.map((role) => (
+      <article class="cv-role">
+        <h3>{role.position}</h3>
+        <p class="meta">
+          <span class="meta-organization">{role.company}</span>
+          <span>{formatRange(role.start_date, role.end_date)}</span>
+          <span>{role.location}</span>
+        </p>
+        {role.summary && <p>{role.summary}</p>}
+        {role.highlights && (
+          <ul>
+            {role.highlights.map((highlight) => (
+              <li>{highlight}</li>
+            ))}
+          </ul>
+        )}
+      </article>
+    ))}
+  </section>
+
+  <section class="cv-section">
+    <h2 id={sections.education.id}>{sections.education.label}</h2>
+    {Education.map((school) => (
+      <article class="cv-role">
+        <h3>
+          {school.studyType} in {school.area}
+          {school.honors && `, ${school.honors}`}
+        </h3>
+        <p class="meta">
+          <span class="meta-organization">{school.institution}</span>
+          <span>{formatRange(school.start_date, school.end_date)}</span>
+          <span>{school.location}</span>
+        </p>
+      </article>
+    ))}
+  </section>
+
+  <section class="cv-section">
+    <h2 id={sections.skills.id}>{sections.skills.label}</h2>
+    <dl class="skills">
+      {Skills.map((group) => (
+        <>
+          <dt>{group.name}</dt>
+          <dd>{group.keywords}</dd>
+        </>
+      ))}
+    </dl>
+  </section>
+</Base>
