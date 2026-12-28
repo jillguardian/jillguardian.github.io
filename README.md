@@ -44,7 +44,7 @@ npm run test:a11y                  # terminal 2
 | GitHub and LinkedIn names | `src/data/socials.yml`                         |
 | Repositories on Activity  | `src/data/repositories.yml`                    |
 
-More in [docs/maintenance.md](docs/maintenance.md). How the site is put together is in [docs/architecture.md](docs/architecture.md).
+More in [docs/maintenance.md](docs/maintenance.md). How the site is put together is in [docs/architecture.md](docs/architecture.md). How changes get merged (pull requests, commits, checks) is in [docs/conventions.md](docs/conventions.md).
 
 ## Deploy
 
