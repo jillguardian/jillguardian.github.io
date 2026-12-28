@@ -33,6 +33,8 @@ npm run test:a11y     # axe on every page; serve the built site first
 
 ## Workflow
 
+The full rules are in [docs/conventions.md](docs/conventions.md). In short:
+
 - Commits and PR titles: `Prefix: Short imperative summary` (Feat, Fix, Refactor, Docs, Test, Upgrade, Chore).
 - Every PR references an issue (`Closes #N` or `Refs #N`) in the body.
 - Rebase instead of merging. Squash-merge PRs.
